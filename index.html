@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidycedar — simple, private apps</title>
+<meta name="description" content="Tidycedar makes simple, private apps for everyday life. Our first app is Debtuo, a notebook of who owes whom.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f7f5f0; --card: #ffffff; --ink: #1d2a24; --muted: #5d6a63;
+    --accent: #2f6b4f; --line: #e3dfd5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121815; --card: #1b2420; --ink: #eef2ee; --muted: #a3b0a8; --accent: #7fc8a2; --line: #2a3530; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 56px 0 8px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+  .brand svg { width: 36px; height: 36px; }
+  h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 48px 0 16px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 64px 0 16px; font-weight: 600; }
+  .app {
+    display: flex; gap: 20px; align-items: flex-start; background: var(--card);
+    border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+  }
+  .app img { width: 76px; height: 76px; border-radius: 17px; flex: none; }
+  .app h3 { margin: 0 0 4px; font-size: 20px; }
+  .app p { margin: 0 0 14px; color: var(--muted); }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--bg); text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 999px;
+  }
+  .links { margin-left: 12px; font-size: 15px; }
+  a { color: var(--accent); }
+  ul.values { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ul.values li { padding-left: 26px; position: relative; }
+  ul.values li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  footer { margin: 72px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 480px) { .app { flex-direction: column; } .links { display: block; margin: 12px 0 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#2f6b4f"/>
+        <path d="M18 6l6 8h-3.2l5.2 7h-4l5 7H9l5-7h-4l5.2-7H12z" fill="#f7f5f0"/>
+        <rect x="16.5" y="28" width="3" height="3.5" fill="#f7f5f0"/>
+      </svg>
+      Tidycedar
+    </div>
+    <h1>Simple, private apps for everyday life.</h1>
+    <p class="lead">Tidycedar is a small independent studio. We make apps that do one job well and are clear about what they cost.</p>
+  </header>
+
+  <main>
+    <h2>Our apps</h2>
+    <div class="app">
+      <img src="assets/app-icon-180.png" alt="Debtuo app icon" width="76" height="76">
+      <div>
+        <h3>Debtuo</h3>
+        <p>A private notebook of who owes whom. Write down money you lent or borrowed and see every balance at a glance. No account, no ads, and your data stays on your iPhone.</p>
+        <a class="btn" href="https://apps.apple.com/app/id6823064272">View on the App Store</a>
+        <span class="links"><a href="https://komdil.github.io/debtuo-site/">Debtuo website</a></span>
+      </div>
+    </div>
+
+    <h2>How we work</h2>
+    <ul class="values">
+      <li>Each app does one thing and stays easy to use.</li>
+      <li>We collect as little data as the app can work with, and say plainly what that is.</li>
+      <li>Prices are shown up front, and the free version is useful without paying.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Questions, ideas or problems with an app: <a href="mailto:hello@tidycedar.com">hello@tidycedar.com</a></p>
+  </main>
+
+  <footer>© 2026 Tidycedar</footer>
+</div>
+</body>
+</html>
