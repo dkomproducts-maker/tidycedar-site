@@ -3,88 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tidycedar — simple, private apps</title>
-<meta name="description" content="Tidycedar makes simple, private apps for everyday life. Our first app is Debtuo, a notebook of who owes whom.">
+<title>Tidycedar: simple, private apps</title>
+<meta name="description" content="Tidycedar is a small independent studio that makes simple, private apps for everyday life. Our first app is Debtuo, a notebook of who owes whom.">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<style>
-  :root {
-    --bg: #f7f5f0; --card: #ffffff; --ink: #1d2a24; --muted: #5d6a63;
-    --accent: #2f6b4f; --line: #e3dfd5;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121815; --card: #1b2420; --ink: #eef2ee; --muted: #a3b0a8; --accent: #7fc8a2; --line: #2a3530; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 56px 0 8px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
-  .brand svg { width: 36px; height: 36px; }
-  h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 48px 0 16px; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0; }
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 64px 0 16px; font-weight: 600; }
-  .app {
-    display: flex; gap: 20px; align-items: flex-start; background: var(--card);
-    border: 1px solid var(--line); border-radius: 18px; padding: 22px;
-  }
-  .app img { width: 76px; height: 76px; border-radius: 17px; flex: none; }
-  .app h3 { margin: 0 0 4px; font-size: 20px; }
-  .app p { margin: 0 0 14px; color: var(--muted); }
-  .btn {
-    display: inline-block; background: var(--accent); color: var(--bg); text-decoration: none;
-    font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 999px;
-  }
-  .links { margin-left: 12px; font-size: 15px; }
-  a { color: var(--accent); }
-  ul.values { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  ul.values li { padding-left: 26px; position: relative; }
-  ul.values li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  footer { margin: 72px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  @media (max-width: 480px) { .app { flex-direction: column; } .links { display: block; margin: 12px 0 0; } }
-</style>
+<link rel="preload" href="assets/fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <rect width="36" height="36" rx="9" fill="#2f6b4f"/>
-        <path d="M18 6l6 8h-3.2l5.2 7h-4l5 7H9l5-7h-4l5.2-7H12z" fill="#f7f5f0"/>
-        <rect x="16.5" y="28" width="3" height="3.5" fill="#f7f5f0"/>
-      </svg>
-      Tidycedar
-    </div>
-    <h1>Simple, private apps for everyday life.</h1>
-    <p class="lead">Tidycedar is a small independent studio. We make apps that do one job well and are clear about what they cost.</p>
-  </header>
+<a class="skip" href="#apps" data-i18n="skip">Skip to the apps</a>
 
-  <main>
-    <h2>Our apps</h2>
-    <div class="app">
-      <img src="assets/app-icon-180.png" alt="Debtuo app icon" width="76" height="76">
-      <div>
-        <h3>Debtuo</h3>
-        <p>A private notebook of who owes whom. Write down money you lent or borrowed and see every balance at a glance. No account, no ads, and your data stays on your iPhone.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6823064272">View on the App Store</a>
-        <span class="links"><a href="https://komdil.github.io/debtuo-site/">Debtuo website</a></span>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#" aria-label="Tidycedar">
+      <svg viewBox="0 0 1042 256" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke-width="24">
+            <path d="M84 100V180A24 24 0 0 0 108 204"/>
+            <path d="M228.7 130.56A44 44 0 1 0 228.7 189.44"/>
+          </g>
+          <g stroke-width="20" transform="translate(306 28.24) scale(0.86)">
+            <path d="M20 54V146A20 20 0 0 0 40 166H46M0 90H46"/>
+            <path d="M78 90V166"/>
+            <circle cx="154" cy="128" r="38"/>
+            <path d="M192 46V166"/>
+            <path d="M226 90L261.24 166M294 90L244 206"/>
+            <path d="M388.24 102.57A38 38 0 1 0 388.24 153.43"/>
+            <path d="M414.24 128H490.24A38 38 0 1 0 481.35 152.43"/>
+            <circle cx="560.24" cy="128" r="38"/>
+            <path d="M598.24 46V166"/>
+            <circle cx="674.24" cy="128" r="38"/>
+            <path d="M712.24 90V166"/>
+            <path d="M756.24 90V166M756.24 132A36 36 0 0 1 792.24 96H798.24"/>
+          </g>
+        </g>
+        <circle cx="373.08" cy="72.96" r="11.18" fill="currentColor"/>
+        <g class="logo-crown">
+          <path d="M64 54H104A8 8 0 0 0 112 46A26 26 0 0 0 86 20H82A26 26 0 0 0 56 46A8 8 0 0 0 64 54Z"/>
+          <path d="M32 106H136A8 8 0 0 0 144 98A34 34 0 0 0 110 64H58A34 34 0 0 0 24 98A8 8 0 0 0 32 106Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#apps" data-i18n="nav.apps">Apps</a>
+      <a href="#wish" data-i18n="nav.wish">Suggest an app</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 data-i18n="hero.title">Simple, private apps for everyday life.</h1>
+        <p class="lead" data-i18n="hero.lead">Tidycedar is a small independent studio. Each app does one job well, collects as little data as it can, and shows its price up front.</p>
+        <p class="actions">
+          <a class="btn btn-primary" href="#apps" data-i18n="hero.cta1">See the apps</a>
+          <a class="btn btn-quiet" href="#wish" data-i18n="hero.cta2">Suggest an app</a>
+        </p>
+      </div>
+      <svg class="hero-mark" viewBox="0 0 256 232" aria-hidden="true" focusable="false">
+        <path class="hm-stem" pathLength="1" d="M84 100V180A24 24 0 0 0 108 204"/>
+        <path class="hm-c" pathLength="1" d="M228.7 130.56A44 44 0 1 0 228.7 189.44"/>
+        <path class="hm-tier hm-tier-low" d="M32 106H136A8 8 0 0 0 144 98A34 34 0 0 0 110 64H58A34 34 0 0 0 24 98A8 8 0 0 0 32 106Z"/>
+        <path class="hm-tier hm-tier-top" d="M64 54H104A8 8 0 0 0 112 46A26 26 0 0 0 86 20H82A26 26 0 0 0 56 46A8 8 0 0 0 64 54Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="apps" class="block">
+    <div class="wrap">
+      <h2 data-i18n="apps.title">Apps</h2>
+      <div id="app-list" class="app-list">
+        <noscript>
+          <p><strong>Debtuo</strong>, a private notebook of who owes whom, for iPhone.
+          <a href="https://apps.apple.com/app/id6823064272">Download on the App Store</a></p>
+        </noscript>
+      </div>
+      <div class="next-app">
+        <div>
+          <h3 data-i18n="apps.next.title">The next app could start with your idea.</h3>
+          <p data-i18n="apps.next.text">Tell us what you wish an app could do. It takes about a minute.</p>
+        </div>
+        <a class="btn btn-primary" href="#wish" data-i18n="hero.cta2">Suggest an app</a>
       </div>
     </div>
+  </section>
 
-    <h2>How we work</h2>
-    <ul class="values">
-      <li>Each app does one thing and stays easy to use.</li>
-      <li>We collect as little data as the app can work with, and say plainly what that is.</li>
-      <li>Prices are shown up front, and the free version is useful without paying.</li>
-    </ul>
+  <section class="block">
+    <div class="wrap">
+      <h2 data-i18n="values.title">How we work</h2>
+      <ul class="values">
+        <li>
+          <h3 data-i18n="values.1.h">One job per app</h3>
+          <p data-i18n="values.1.p">Each app does one thing and stays easy to use.</p>
+        </li>
+        <li>
+          <h3 data-i18n="values.2.h">As little data as possible</h3>
+          <p data-i18n="values.2.p">We collect only what the app needs to work, and say plainly what that is.</p>
+        </li>
+        <li>
+          <h3 data-i18n="values.3.h">Prices up front</h3>
+          <p data-i18n="values.3.p">You see the price before you pay, and the free version is useful on its own.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <p>Questions, ideas or problems with an app: <a href="mailto:hello@tidycedar.com">hello@tidycedar.com</a></p>
-  </main>
+  <section id="wish" class="block">
+    <div class="wrap">
+      <div class="wish">
+        <div class="wish-intro">
+          <h2 data-i18n="wish.title">What app do you wish existed?</h2>
+          <p data-i18n="wish.text">Answer four short questions. Your wish goes straight to the person who builds the apps.</p>
+          <p class="fine" data-i18n="wish.note">Your email is optional and used only to reply.</p>
+        </div>
+        <div class="chat" id="chat">
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation" data-i18n-aria="chat.log"></div>
+          <div class="chat-chips" id="chat-chips"></div>
+          <p class="chat-error" id="chat-error" role="alert" hidden></p>
+          <form class="chat-form" id="chat-form" novalidate>
+            <label class="sr" for="chat-input" data-i18n="chat.inputLabel">Your answer</label>
+            <input id="chat-input" type="text" autocomplete="off" maxlength="600">
+            <button class="btn btn-mint" type="submit" data-i18n="chat.reply">Reply</button>
+          </form>
+          <div class="chat-actions" id="chat-actions" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer>© 2026 Tidycedar</footer>
-</div>
+  <section id="contact" class="block">
+    <div class="wrap contact">
+      <div class="contact-intro">
+        <h2 data-i18n="contact.title">Write to us</h2>
+        <p data-i18n-html="contact.text">Questions, ideas or a problem with an app. You can also email <a href="mailto:hello@tidycedar.com">hello@tidycedar.com</a>.</p>
+      </div>
+      <div class="contact-body">
+        <form id="contact-form" class="form" novalidate>
+          <div class="field">
+            <label for="c-name" data-i18n="contact.name">Your name (optional)</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="c-email" data-i18n="contact.email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="c-email-err">
+            <p class="field-error" id="c-email-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c-message" data-i18n="contact.message">Message</label>
+            <textarea id="c-message" name="message" rows="6" maxlength="4000" aria-describedby="c-message-err"></textarea>
+            <p class="field-error" id="c-message-err" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="c-website">Website</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-error" id="contact-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" id="contact-submit" data-i18n="contact.send">Send message</button>
+        </form>
+        <div class="sent" id="contact-sent" role="status" tabindex="-1" hidden>
+          <h3 data-i18n="contact.sent.h">Message sent.</h3>
+          <p id="contact-sent-text"></p>
+          <button class="btn btn-quiet" type="button" id="contact-again" data-i18n="contact.again">Write another message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>© 2026 Tidycedar</span>
+    <a href="mailto:hello@tidycedar.com">hello@tidycedar.com</a>
+  </div>
+</footer>
+
+<script src="assets/apps.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
