@@ -29,5 +29,20 @@ window.TIDYCEDAR_APPS = [
       { type: "appstore", url: "https://apps.apple.com/app/id6823064272" },
       { type: "web", url: "https://komdil.github.io/debtuo-site/" }
     ]
+  },
+  {
+    id: "dreamtales",
+    name: "DreamTales",
+    tagline: { en: "Bedtime folk tales", ru: "Сказки на ночь" },
+    description: {
+      en: "Folk tales from around the world for children aged 3 to 8. A picture on every page, a calm narrator, and each word lights up as it is read. Night mode and a sleep timer for bedtime.",
+      ru: "Народные сказки со всего света для детей от 3 до 8 лет. Картинка на каждой странице, спокойный голос рассказчика и подсветка каждого слова. Ночной режим и таймер сна."
+    },
+    platform: { en: "Coming soon to the App Store", ru: "Скоро в App Store" },
+    icon: "assets/dreamtales-icon-180.png",
+    image: { en: "assets/dreamtales-reader-en.jpg", ru: "assets/dreamtales-reader-ru.jpg" },
+    links: [
+      { type: "web", url: "https://dreamtales.tidycedar.com/" }
+    ]
   }
 ];

@@ -246,3 +246,6 @@ a { color: var(--green-text); text-underline-offset: 0.18em; }
   .chat-log { min-height: 120px; max-height: 300px; }
   .msg { max-width: 92%; }
 }
+
+/* 404 page */
+.notfound { padding-block: clamp(64px, 16vh, 160px); }
