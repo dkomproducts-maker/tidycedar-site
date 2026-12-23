@@ -6,7 +6,8 @@
   description  two or three sentences
   platform     small note such as "For iPhone" (optional)
   icon         square app icon, 180 px or larger
-  image        main image, a phone screenshot (portrait). One per language, or one string for all
+  images       three or so portrait pictures (screenshots), shown as a fan of cards. A list per language
+               { en: [...], ru: [...] }, or one plain list for all languages. The first card starts in front
   links        any number of links, shown as buttons in this order. type is one of:
                  "appstore"    App Store
                  "googleplay"  Google Play
@@ -24,7 +25,10 @@ window.TIDYCEDAR_APPS = [
     },
     platform: { en: "For iPhone", ru: "Для iPhone" },
     icon: "assets/app-icon-180.png",
-    image: { en: "assets/debtuo-home-en.jpg", ru: "assets/debtuo-home-ru.jpg" },
+    images: {
+      en: ["assets/debtuo-home-en.jpg", "assets/debtuo-history-en.jpg", "assets/debtuo-reminders-en.jpg"],
+      ru: ["assets/debtuo-home-ru.jpg", "assets/debtuo-history-ru.jpg", "assets/debtuo-reminders-ru.jpg"]
+    },
     links: [
       { type: "appstore", url: "https://apps.apple.com/app/id6823064272" },
       { type: "web", url: "https://komdil.github.io/debtuo-site/" }
@@ -40,7 +44,10 @@ window.TIDYCEDAR_APPS = [
     },
     platform: { en: "Coming soon to the App Store", ru: "Скоро в App Store" },
     icon: "assets/dreamtales-icon-180.png",
-    image: { en: "assets/dreamtales-reader-en.jpg", ru: "assets/dreamtales-reader-ru.jpg" },
+    images: {
+      en: ["assets/dreamtales-reader-en.jpg", "assets/dreamtales-tale-teremok.jpg", "assets/dreamtales-tale-afandi.jpg"],
+      ru: ["assets/dreamtales-reader-ru.jpg", "assets/dreamtales-tale-teremok.jpg", "assets/dreamtales-tale-afandi.jpg"]
+    },
     links: [
       { type: "web", url: "https://dreamtales.tidycedar.com/" }
     ]

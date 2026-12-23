@@ -241,6 +241,40 @@
   /* ------------------------------------------------------------------
      Apps (data in assets/apps.js)
   ------------------------------------------------------------------- */
+  /* A fan of cards. One card is in front; a click on a side card brings it forward,
+     a click on the front card shows the next one. */
+  function renderDeck(app, pics) {
+    var shot = el("div", "app-shot");
+    var deck = el("div", "deck");
+    deck.setAttribute("role", "group");
+    deck.setAttribute("aria-label", t("shot.alt", { name: app.name }));
+    var front = 0, n = pics.length;
+    var cards = pics.map(function (src, i) {
+      var b = el("button", "card");
+      b.type = "button";
+      var img = el("img");
+      img.src = src; img.alt = t("shot.alt", { name: app.name }) + " " + (i + 1) + "/" + n;
+      img.loading = "lazy"; img.draggable = false;
+      b.appendChild(img);
+      b.addEventListener("click", function () {
+        front = (i === front) ? (front + 1) % n : i;
+        place();
+      });
+      deck.appendChild(b);
+      return b;
+    });
+    function place() {
+      cards.forEach(function (b, i) {
+        var d = (i - front + n) % n;
+        b.dataset.pos = n < 2 ? "front" : d === 0 ? "front" : d === 1 ? "right" : d === n - 1 ? "left" : "back";
+        b.setAttribute("aria-current", d === 0 ? "true" : "false");
+      });
+    }
+    place();
+    shot.appendChild(deck);
+    return shot;
+  }
+
   function renderApps() {
     var list = $("app-list");
     var apps = window.TIDYCEDAR_APPS || [];
@@ -274,16 +308,8 @@
       if (app.platform) text.appendChild(el("p", "app-platform", pick(app.platform)));
       card.appendChild(text);
 
-      var src = pick(app.image);
-      if (src) {
-        var shot = el("div", "app-shot");
-        var phone = el("div", "phone");
-        var img = el("img");
-        img.src = src; img.alt = t("shot.alt", { name: app.name }); img.loading = "lazy";
-        phone.appendChild(img);
-        shot.appendChild(phone);
-        card.appendChild(shot);
-      }
+      var pics = pick(app.images) || (app.image ? [pick(app.image)] : []);
+      if (pics.length) card.appendChild(renderDeck(app, pics));
       list.appendChild(card);
     });
   }
